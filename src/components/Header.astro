@@ -1,0 +1,243 @@
+---
+import { navigation, site } from '../data/site';
+
+interface Props {
+	banner?: string;
+	bannerVideo?: string;
+	bannerPoster?: string;
+	bannerPosition?: string;
+	bannerVeil?: number;
+	bannerNameVeil?: number;
+}
+
+const { banner, bannerVideo, bannerPoster, bannerPosition, bannerVeil, bannerNameVeil } = Astro.props;
+const heroStyle = [
+	bannerVeil != null ? `--hero-veil: ${bannerVeil}` : '',
+	bannerNameVeil != null ? `--hero-name-veil: ${bannerNameVeil}` : '',
+]
+	.filter(Boolean)
+	.join('; ');
+const hero = Boolean(banner || bannerVideo);
+const pathname = Astro.url.pathname;
+const current = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+const links = navigation.filter((item) => item.href !== '/');
+
+function isActive(href: string) {
+	const target = href === '/' ? '/' : href.replace(/\/+$/, '');
+	if (target === '/') return current === '/';
+	if (target === '/boutique') {
+		return current === '/boutique' || current.startsWith('/boutique/');
+	}
+	if (target === '/ateliers') {
+		return current === '/ateliers' || current.startsWith('/ateliers/');
+	}
+	return current === target || current.startsWith(`${target}/`);
+}
+---
+
+<header
+	class:list={[hero ? 'hero-band' : 'sticky top-0 z-40 bg-cream']}
+	style={hero && heroStyle ? heroStyle : undefined}
+	data-site-header
+>
+	{
+		bannerVideo ? (
+			<video
+				class="hero-band-img"
+				style={bannerPosition ? `object-position: ${bannerPosition}` : undefined}
+				src={bannerVideo}
+				poster={bannerPoster}
+				autoplay
+				muted
+				loop
+				playsinline
+				preload="metadata"
+			/>
+		) : (
+			banner && (
+				<img
+					src={banner}
+					alt=""
+					class="hero-band-img"
+					style={bannerPosition ? `object-position: ${bannerPosition}` : undefined}
+				/>
+			)
+		)
+	}
+	<div class:list={['relative z-10 text-center', hero ? 'hero-band-top' : 'px-6 py-4 max-lg:px-28']}>
+		<a
+			href="/"
+			class:list={[
+				'inline-block font-wordmark leading-none text-forest',
+				hero ? 'hero-name-veil text-[2.15rem] md:text-5xl' : 'text-[1.85rem]',
+			]}
+			aria-label={site.name}
+		>
+			{site.name}
+		</a>
+		<button
+			type="button"
+			class:list={[
+				'grid size-11 cursor-pointer place-items-center text-forest lg:hidden',
+				hero ? 'hero-menu-toggle' : 'absolute top-3 right-16',
+			]}
+			aria-label="Menu"
+			aria-controls="menu-mobile"
+			aria-expanded="false"
+			data-menu-toggle
+		>
+			<svg data-menu-open xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="size-6" fill="none" aria-hidden="true">
+				<path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>
+			</svg>
+			<svg data-menu-close xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="hidden size-6" fill="none" aria-hidden="true">
+				<path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>
+			</svg>
+		</button>
+		<nav class:list={['hidden lg:block', hero ? 'hero-band-menu' : 'mt-3']} aria-label="Navigation principale">
+			<ul class="flex flex-wrap items-baseline justify-center gap-x-5 gap-y-1">
+				{
+					links.map((item) => (
+						<li>
+							<a
+								href={item.href}
+								class:list={[
+									'font-sans text-[1.05rem] transition-colors hover:text-forest',
+									isActive(item.href) ? 'text-forest' : 'text-ink/75',
+								]}
+								aria-current={isActive(item.href) ? 'page' : undefined}
+							>
+								{item.label}
+							</a>
+					</li>
+				))
+				}
+			</ul>
+		</nav>
+	</div>
+
+	<nav
+		id="menu-mobile"
+		class:list={['hidden lg:hidden', hero ? 'hero-band-panel' : 'border-t border-brown/10']}
+		aria-label="Navigation mobile"
+		data-menu-panel
+	>
+		<ul class="px-6 py-3 text-center">
+			{
+				navigation.map((item) => (
+					<li>
+						<a
+							href={item.href}
+							class:list={[
+								'block py-2 font-sans text-xl',
+								isActive(item.href) ? 'text-forest' : 'text-ink/80',
+							]}
+							aria-current={isActive(item.href) ? 'page' : undefined}
+						>
+							{item.label}
+						</a>
+				</li>
+			))
+			}
+		</ul>
+	</nav>
+
+	<a
+		href="/boutique/panier/"
+		class:list={['cart-pin', hero && 'cart-pin-on-photo']}
+		data-cart-link
+		data-count="0"
+		aria-label="Panier"
+		aria-current={current.startsWith('/boutique/panier') ? 'page' : undefined}
+	>
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="size-6" fill="none" aria-hidden="true">
+			<path d="M4 9.5h16" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>
+			<path d="M6 9.5 7.6 18a1.2 1.2 0 0 0 1.2 1h6.4a1.2 1.2 0 0 0 1.2-1L18 9.5" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"></path>
+			<path d="M9 9.5 10.4 5M15 9.5 13.6 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>
+		</svg>
+		<span class="cart-pin-count" data-cart-count>0</span>
+	</a>
+</header>
+
+<script>
+	import { addToCart, cartCount } from '../lib/cart';
+
+	const header = document.querySelector('[data-site-header]');
+	const toggle = header?.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+	const panel = header?.querySelector<HTMLElement>('[data-menu-panel]');
+	const openIcon = toggle?.querySelector('[data-menu-open]');
+	const closeIcon = toggle?.querySelector('[data-menu-close]');
+
+	function setOpen(open: boolean) {
+		panel?.classList.toggle('hidden', !open);
+		openIcon?.classList.toggle('hidden', open);
+		closeIcon?.classList.toggle('hidden', !open);
+		toggle?.setAttribute('aria-expanded', String(open));
+		toggle?.setAttribute('aria-label', open ? 'Fermer le menu' : 'Menu');
+	}
+
+	toggle?.addEventListener('click', () => {
+		setOpen(panel?.classList.contains('hidden') ?? true);
+	});
+
+	function syncHeaderHeight() {
+		if (!header) return;
+		document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`);
+	}
+
+	syncHeaderHeight();
+	if (header) new ResizeObserver(syncHeaderHeight).observe(header);
+
+	if (header?.classList.contains('hero-band')) {
+		const menu = header.querySelector<HTMLElement>('.hero-band-menu');
+		const desktop = window.matchMedia('(min-width: 1024px)');
+		const syncStuck = () => {
+			const bar = desktop.matches ? menu?.offsetHeight : toggle?.offsetHeight;
+			const height = bar || 48;
+			header.style.setProperty('--menu-bar-h', `${height}px`);
+			const stuck = header.getBoundingClientRect().bottom <= height + 1;
+			header.classList.toggle('is-stuck', stuck);
+		};
+		syncStuck();
+		window.addEventListener('scroll', syncStuck, { passive: true });
+		window.addEventListener('resize', syncStuck);
+	}
+
+	const video = header?.querySelector('video');
+	if (video && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		video.removeAttribute('autoplay');
+		video.pause();
+	}
+
+	function refreshCart() {
+		const count = cartCount();
+		document.querySelectorAll('[data-cart-count]').forEach((el) => {
+			el.textContent = String(count);
+		});
+		document.querySelectorAll<HTMLElement>('[data-cart-link]').forEach((el) => {
+			el.dataset.count = String(count);
+			const articles = count > 1 ? 'articles' : 'article';
+			el.setAttribute('aria-label', count === 0 ? 'Panier' : `Panier, ${count} ${articles}`);
+		});
+	}
+
+	refreshCart();
+	window.addEventListener('rs-cart', refreshCart);
+	window.addEventListener('storage', refreshCart);
+
+	document.addEventListener('click', (event) => {
+		const target = event.target;
+		if (!(target instanceof Element)) return;
+		const button = target.closest<HTMLElement>('[data-add-cart]');
+		if (!button) return;
+		const slug = button.getAttribute('data-add-cart');
+		if (!slug) return;
+		addToCart(slug, 1);
+		button.setAttribute('data-added', 'true');
+		const original = button.textContent;
+		button.textContent = 'Ajouté';
+		window.setTimeout(() => {
+			button.textContent = original;
+			button.removeAttribute('data-added');
+		}, 1400);
+	});
+</script>

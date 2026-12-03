@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /boutique/panier/
+Disallow: /boutique/commande/
+
+Sitemap: https://www.racinesauvage.ch/sitemap-index.xml

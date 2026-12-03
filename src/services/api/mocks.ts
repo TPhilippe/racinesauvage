@@ -1,0 +1,141 @@
+import type { Category, Product, Workshop } from '../../types';
+
+export const mockCategories: Category[] = [
+	{
+		id: 1,
+		slug: 'legumes',
+		name: 'Légumes anciens',
+		description: 'Paniers de saison issus du maraîchage biologique de montagne.',
+	},
+	{
+		id: 2,
+		slug: 'miel',
+		name: 'Miel artisanal',
+		description: 'Miels de Gruyère, extraits à froid au rucher d’alpage.',
+	},
+	{
+		id: 3,
+		slug: 'gentiane',
+		name: 'Gentiane sauvage',
+		description: 'Apéritif artisanal à la gentiane, selon un geste alpin.',
+	},
+];
+
+export const mockProducts: Product[] = [
+	{
+		id: 11,
+		slug: 'panier-legumes-de-saison',
+		name: 'Panier de légumes de saison',
+		category: 'legumes',
+		description:
+			'Un panier composé selon la semaine : carottes de montagne, choux, pommes de terre anciennes, herbes et légumes-feuilles. Maraîchage biologique, semences paysannes.',
+		price: 32,
+		currency: 'CHF',
+		unit: 'panier',
+		inStock: true,
+		highlights: ['Bio', 'Variétés anciennes', 'Gruyère'],
+	},
+	{
+		id: 12,
+		slug: 'carotte-jaune-du-doubs',
+		name: 'Carotte jaune du Doubs',
+		category: 'legumes',
+		description:
+			'Racine ancienne, chair sucrée, parfaite crue ou rôtie. Cultivée en planches d’altitude, sans pesticides de synthèse.',
+		price: 6.5,
+		currency: 'CHF',
+		unit: 'botte',
+		inStock: true,
+		highlights: ['Semence paysanne', 'Altitude'],
+	},
+	{
+		id: 21,
+		slug: 'miel-de-montagne',
+		name: 'Miel de montagne',
+		category: 'miel',
+		description:
+			'Miel artisanal de Gruyère, floral et minéral, issu des ruchers d’alpage. Extraction à froid, mise en pot sur place.',
+		price: 18,
+		currency: 'CHF',
+		unit: 'pot 250 g',
+		inStock: true,
+		highlights: ['Artisanal', 'Alpage', 'Extraction à froid'],
+	},
+	{
+		id: 22,
+		slug: 'miel-de-sapin',
+		name: 'Miel de sapin',
+		category: 'miel',
+		description:
+			'Récolte tardive, notes boisées et persistantes. Un miel de forêt pour les tartines, les fromages et les infusions.',
+		price: 22,
+		currency: 'CHF',
+		unit: 'pot 250 g',
+		inStock: true,
+		highlights: ['Forêt', 'Récolte tardive'],
+	},
+	{
+		id: 31,
+		slug: 'aperitif-gentiane',
+		name: 'Apéritif à la gentiane sauvage',
+		category: 'gentiane',
+		description:
+			'Macération de racines de gentiane cueillies avec mesure. Amertume claire, souvenirs d’alpage, à servir frais.',
+		price: 38,
+		currency: 'CHF',
+		unit: 'bouteille 50 cl',
+		inStock: true,
+		highlights: ['Cueillette raisonnée', 'Recette alpine'],
+	},
+];
+
+export const mockWorkshops: Workshop[] = [
+	{
+		id: 41,
+		slug: 'cueillette-sauvage',
+		title: 'Cueillette sauvage',
+		summary: 'Reconnaître et récolter les plantes comestibles des sentiers de Gruyère.',
+		body: 'Une marche lente autour du jardin : identification, usages, limites éthiques de la cueillette. On rentre avec un carnet et, selon la saison, de quoi infuser.',
+		duration: '3 heures',
+		season: 'Mai à septembre',
+		capacity: 8,
+		price: 65,
+		currency: 'CHF',
+	},
+	{
+		id: 42,
+		slug: 'jardinage-naturel',
+		title: 'Jardinage naturel',
+		summary: 'Semer, soigner et récolter un potager de montagne sans chimie de synthèse.',
+		body: 'Planches, compost, associations de cultures, semences paysannes. L’atelier se tient au jardin : on met les mains dans la terre.',
+		duration: 'Demi-journée',
+		season: 'Avril à octobre',
+		capacity: 10,
+		price: 80,
+		currency: 'CHF',
+	},
+	{
+		id: 43,
+		slug: 'cuisine-sauvage',
+		title: 'Cuisine sauvage',
+		summary: 'Transformer les plantes et les légumes anciens en plats de saison.',
+		body: 'De la cueillette ou du panier du jour à la table. Recettes simples, amères, parfumées — une cuisine de montagne.',
+		duration: '4 heures',
+		season: 'Juin à octobre',
+		capacity: 8,
+		price: 95,
+		currency: 'CHF',
+	},
+	{
+		id: 44,
+		slug: 'journee-immersive',
+		title: 'Journée immersive',
+		summary: 'Une journée au jardin : rucher (selon saison) et cuisine.',
+		body: 'Rythme de la montagne, repas partagé, gestes du quotidien. Idéal pour comprendre Racine Sauvage de l’intérieur.',
+		duration: 'Journée',
+		season: 'Juin à septembre',
+		capacity: 6,
+		price: 160,
+		currency: 'CHF',
+	},
+];

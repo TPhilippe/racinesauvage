@@ -1,0 +1,58 @@
+---
+import { getCollection, render } from 'astro:content';
+import Container from '../../components/Container.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatEventDate } from '../../lib/events';
+
+export async function getStaticPaths() {
+	const events = await getCollection('events');
+	return events.map((entry) => ({
+		params: { slug: entry.id },
+		props: { entry },
+	}));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, summary, date, endDate, time, place } = entry.data;
+const when = formatEventDate(date, endDate);
+---
+
+<BaseLayout title={title} description={`${summary} ${when}, ${place}.`}>
+	<article>
+		<header class="border-b border-brown/10">
+			<Container class="py-12 md:py-16">
+				<p class="label">{when}{time ? ` · ${time}` : ''}</p>
+				<h1 class="mt-4 max-w-3xl font-serif text-4xl leading-tight md:text-5xl">{title}</h1>
+				<p class="mt-6 max-w-2xl font-sans text-xl leading-[1.7] text-ink/85">{summary}</p>
+			</Container>
+		</header>
+
+		<Container class="grid gap-16 py-16 md:grid-cols-[1fr_20rem] md:py-20">
+			<div class="prose-farm font-sans text-xl leading-[1.75] text-ink/90">
+				<Content />
+			</div>
+			<aside>
+				<dl class="space-y-5 border border-brown/15 bg-beige/40 p-6">
+					<div>
+						<dt class="label">Date</dt>
+						<dd class="mt-1 font-sans text-lg">{when}</dd>
+					</div>
+					{
+						time && (
+							<div>
+								<dt class="label">Horaire</dt>
+								<dd class="mt-1 font-sans text-lg">{time}</dd>
+							</div>
+						)
+					}
+					<div>
+						<dt class="label">Lieu</dt>
+						<dd class="mt-1 font-sans text-lg">{place}</dd>
+					</div>
+				</dl>
+				<a href="/contact/" class="editorial-link mt-6 inline-block">Missive</a>
+			</aside>
+		</Container>
+	</article>
+</BaseLayout>

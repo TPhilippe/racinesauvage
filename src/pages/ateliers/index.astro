@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import Container from '../../components/Container.astro';
+import PageHero from '../../components/PageHero.astro';
+import WorkshopCard from '../../components/WorkshopCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const workshops = (await getCollection('workshops')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+	title="Ateliers nature en Gruyère"
+	description="Ateliers nature à Racine Sauvage : cueillette sauvage, jardinage naturel, cuisine des plantes comestibles et journée immersive en Gruyère."
+>
+	<PageHero
+		eyebrow="Ateliers nature Gruyère"
+		title="Cueillir, jardiner, cuisiner."
+		lead="Des petits groupes, des gestes lents, le rythme de la montagne. Places limitées, sur demande."
+	/>
+
+	<section>
+		<Container class="py-16 md:py-20">
+			<div class="grid gap-6 md:grid-cols-2">
+				{
+					workshops.map((workshop) => (
+						<WorkshopCard
+							slug={workshop.id}
+							title={workshop.data.title}
+							summary={workshop.data.summary}
+							duration={workshop.data.duration}
+							season={workshop.data.season}
+							capacity={workshop.data.capacity}
+							price={workshop.data.price}
+						/>
+					))
+				}
+			</div>
+		</Container>
+	</section>
+</BaseLayout>

@@ -1,0 +1,137 @@
+---
+import type { GalleryItem } from '../types';
+
+interface Props {
+	scene?: GalleryItem['id'] | 'hero' | 'horizon';
+	title?: string;
+	caption?: string;
+	class?: string;
+	featured?: boolean;
+}
+
+const { scene = 'alpage', title, caption, class: className, featured = false } = Astro.props;
+const uid = `${scene}-${Math.random().toString(36).slice(2, 8)}`;
+
+const palettes: Record<string, { sky: string; far: string; mid: string; near: string; accent: string }> = {
+	hero: { sky: '#c9d4c0', far: '#6d8a6a', mid: '#4a6b4a', near: '#355e3b', accent: '#f4f0e6' },
+	alpage: { sky: '#d7ddd0', far: '#7d9474', mid: '#5a7554', near: '#355e3b', accent: '#faf8f2' },
+	potager: { sky: '#e4e6d4', far: '#8aa37b', mid: '#6b8a5c', near: '#4a6b3a', accent: '#c4a574' },
+	rucher: { sky: '#efe6d2', far: '#a89068', mid: '#8a7048', near: '#6b4f3a', accent: '#f4d78a' },
+	gentiane: { sky: '#e8ead8', far: '#8aa37b', mid: '#6b8f4a', near: '#355e3b', accent: '#e8c84a' },
+	recolte: { sky: '#efe4d0', far: '#9a7a52', mid: '#7a5c3c', near: '#6b4f3a', accent: '#f4f0e6' },
+	atelier: { sky: '#e6eadc', far: '#8aa37b', mid: '#6d7f58', near: '#4e5f3c', accent: '#d9c4a0' },
+	horizon: { sky: '#dfe6d8', far: '#8aa37b', mid: '#5d7a58', near: '#355e3b', accent: '#faf8f2' },
+};
+
+const p = palettes[scene] ?? palettes.alpage;
+---
+
+<figure class:list={['relative overflow-hidden', featured ? 'min-h-[28rem] md:min-h-[36rem]' : 'min-h-[16rem]', className]}>
+	<svg
+		class="absolute inset-0 h-full w-full"
+		viewBox="0 0 800 500"
+		preserveAspectRatio="xMidYMid slice"
+		aria-hidden="true"
+	>
+		<defs>
+			<linearGradient id={`${uid}-sky`} x1="0" y1="0" x2="0" y2="1">
+				<stop offset="0%" stop-color={p.sky}></stop>
+				<stop offset="100%" stop-color={p.accent} stop-opacity="0.35"></stop>
+			</linearGradient>
+			<linearGradient id={`${uid}-mist`} x1="0" y1="0" x2="0" y2="1">
+				<stop offset="0%" stop-color="#faf8f2" stop-opacity="0"></stop>
+				<stop offset="100%" stop-color="#faf8f2" stop-opacity="0.55"></stop>
+			</linearGradient>
+		</defs>
+		<rect width="800" height="500" fill={`url(#${uid}-sky)`}></rect>
+
+		<path d="M0 220 C120 160 180 190 280 150 C360 120 410 170 520 130 C620 100 700 150 800 120 L800 500 L0 500 Z" fill={p.far} opacity="0.45"></path>
+		<path d="M0 280 C140 210 240 250 360 200 C470 160 560 230 800 180 L800 500 L0 500 Z" fill={p.mid} opacity="0.8"></path>
+		<path d="M0 340 C180 270 300 320 460 280 C600 250 700 310 800 290 L800 500 L0 500 Z" fill={p.near}></path>
+		<rect width="800" height="500" fill={`url(#${uid}-mist)`}></rect>
+
+		{
+			scene === 'potager' && (
+				<>
+					{[0, 1, 2, 3, 4, 5].map((row) => (
+						<ellipse cx={90 + row * 120} cy={390} rx="42" ry="10" fill={p.accent} opacity="0.35" />
+					))}
+					{[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+						<g transform={`translate(${70 + (i % 9) * 80} ${360 - (i % 3) * 8})`}>
+							<line x1="0" y1="0" x2="0" y2="-28" stroke={p.near} stroke-width="2" />
+							<circle cx="0" cy="-32" r="7" fill={i % 2 ? p.accent : '#8aa37b'} />
+						</g>
+					))}
+				</>
+			)
+		}
+
+		{
+			scene === 'rucher' && (
+				<>
+					{[0, 1, 2].map((i) => (
+						<g transform={`translate(${220 + i * 130} 310)`}>
+							<rect x="-28" y="0" width="56" height="48" fill={p.accent} />
+							<rect x="-28" y="18" width="56" height="6" fill={p.near} opacity="0.4" />
+							<rect x="-32" y="-8" width="64" height="10" fill={p.mid} />
+						</g>
+					))}
+				</>
+			)
+		}
+
+		{
+			scene === 'gentiane' && (
+				<>
+					{[0, 1, 2, 3, 4].map((i) => (
+						<g transform={`translate(${140 + i * 130} ${340 + (i % 2) * 16})`}>
+							<line x1="0" y1="40" x2="0" y2="0" stroke={p.near} stroke-width="2" />
+							{[0, 72, 144, 216, 288].map((deg) => (
+								<ellipse
+									cx="0"
+									cy="-6"
+									rx="7"
+									ry="16"
+									fill={p.accent}
+									transform={`rotate(${deg})`}
+								/>
+							))}
+							<circle cx="0" cy="0" r="5" fill="#6b4f3a" />
+						</g>
+					))}
+				</>
+			)
+		}
+
+		{
+			scene === 'recolte' && (
+				<>
+					<ellipse cx="260" cy="390" rx="50" ry="18" fill="none" stroke={p.accent} stroke-width="6" />
+					<ellipse cx="400" cy="400" rx="56" ry="20" fill="none" stroke={p.accent} stroke-width="6" />
+					<ellipse cx="540" cy="388" rx="46" ry="16" fill="none" stroke={p.accent} stroke-width="6" />
+				</>
+			)
+		}
+
+		{
+			scene === 'atelier' && (
+				<>
+					<rect x="180" y="360" width="440" height="14" fill={p.mid} />
+					<rect x="200" y="374" width="12" height="50" fill={p.near} />
+					<rect x="588" y="374" width="12" height="50" fill={p.near} />
+					<circle cx="300" cy="348" r="14" fill={p.accent} />
+					<circle cx="360" cy="342" r="10" fill="#8aa37b" />
+					<circle cx="430" cy="350" r="12" fill={p.accent} />
+				</>
+			)
+		}
+	</svg>
+	{
+		(title || caption) && (
+			<figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 via-ink/25 to-transparent p-5 text-cream">
+				{title && <p class="font-serif text-xl font-medium">{title}</p>}
+				{caption && <p class="mt-1 font-sans text-sm text-cream/85">{caption}</p>}
+			</figcaption>
+		)
+	}
+</figure>

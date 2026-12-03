@@ -1,0 +1,41 @@
+---
+import Container from '../components/Container.astro';
+import PageHero from '../components/PageHero.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { gentiane } from '../data/stories';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getProductsByCategory } from '../services/api/products';
+
+const products = await getProductsByCategory('gentiane');
+---
+
+<BaseLayout
+	title="Apéritif à la gentiane"
+	description="Gentiane sauvage en Gruyère : cueillette raisonnée et apéritif artisanal à la Racine Sauvage, selon un geste alpin."
+>
+	<PageHero eyebrow="Gentiane jaune" title="L’amertume lumineuse des alpages." lead={gentiane.lead} />
+
+	<section>
+		<Container narrow class="prose-farm py-16 font-sans text-xl leading-[1.75] text-ink/90 md:py-20">
+			<p>{gentiane.body}</p>
+			<p>
+				On ne râcle pas le versant. Quelques racines, une macération longue, un apéritif à servir frais — pour
+				ouvrir le repas ou clore une journée de cueillette.
+			</p>
+		</Container>
+	</section>
+
+	{
+		products.length > 0 && (
+			<section>
+				<Container class="py-16">
+					<div class="max-w-xl">
+						{products.map((product) => (
+							<ProductCard product={product} />
+						))}
+					</div>
+				</Container>
+			</section>
+		)
+	}
+</BaseLayout>

@@ -1,0 +1,178 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { bannerFor, photoBannerFor } from '../data/banners';
+import { plates } from '../data/plates';
+import { keywords, navigation, site } from '../data/site';
+import '../styles/global.css';
+
+interface Crumb {
+	name: string;
+	path: string;
+}
+
+interface Props {
+	title: string;
+	description?: string;
+	index?: boolean;
+	crumbs?: Crumb[];
+}
+
+const { title, description = site.description, index = true, crumbs } = Astro.props;
+const pageTitle = title.includes(site.name) ? title : `${title} — ${site.name}`;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+if (canonicalURL.pathname !== '/' && !canonicalURL.pathname.endsWith('/')) {
+	canonicalURL.pathname += '/';
+}
+const origin = new URL('/', Astro.site).href;
+const pagePath = canonicalURL.pathname;
+const plate = plates[pagePath];
+const media = photoBannerFor(pagePath);
+const banner = media ? undefined : bannerFor(pagePath);
+
+function absoluteUrl(path: string) {
+	return new URL(path, origin).href;
+}
+
+function defaultCrumbs(): Crumb[] {
+	if (pagePath === '/') return [];
+	const items: Crumb[] = [{ name: 'Accueil', path: '/' }];
+	if (pagePath.startsWith('/boutique/') && pagePath !== '/boutique/') {
+		items.push({ name: 'Boutique', path: '/boutique/' });
+		items.push({ name: title, path: pagePath });
+		return items;
+	}
+	if (pagePath.startsWith('/ateliers/') && pagePath !== '/ateliers/') {
+		items.push({ name: 'Ateliers', path: '/ateliers/' });
+		items.push({ name: title, path: pagePath });
+		return items;
+	}
+	if (pagePath.startsWith('/evenements/') && pagePath !== '/evenements/') {
+		items.push({ name: 'Événements', path: '/evenements/' });
+		items.push({ name: title, path: pagePath });
+		return items;
+	}
+	const navItem = navigation.find((item) => item.href === pagePath);
+	items.push({ name: navItem?.label ?? title, path: pagePath });
+	return items;
+}
+
+const trail = crumbs ?? defaultCrumbs();
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': ['Organization', 'Farm'],
+			'@id': `${origin}#organization`,
+			name: site.name,
+			alternateName: site.asciiName,
+			url: origin,
+			email: site.email,
+			areaServed: {
+				'@type': 'AdministrativeArea',
+				name: site.region,
+			},
+			address: {
+				'@type': 'PostalAddress',
+				streetAddress: site.street,
+				postalCode: site.postalCode,
+				addressLocality: site.place,
+				addressRegion: site.canton,
+				addressCountry: 'CH',
+			},
+		},
+		{
+			'@type': 'WebSite',
+			'@id': `${origin}#website`,
+			name: site.name,
+			alternateName: site.asciiName,
+			url: origin,
+			publisher: { '@id': `${origin}#organization` },
+			inLanguage: 'fr-CH',
+			description: site.description,
+			hasPart: navigation
+				.filter((item) => item.href !== '/')
+				.map((item) => ({
+					'@type': 'WebPage',
+					name: item.label,
+					url: absoluteUrl(item.href),
+				})),
+		},
+		...(trail.length > 1
+			? [
+					{
+						'@type': 'BreadcrumbList',
+						itemListElement: trail.map((crumb, position) => ({
+							'@type': 'ListItem',
+							position: position + 1,
+							name: crumb.name,
+							item: absoluteUrl(crumb.path),
+						})),
+					},
+				]
+			: []),
+	],
+};
+---
+
+<!doctype html>
+<html lang="fr">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
+		<meta name="keywords" content={keywords.join(', ')} />
+		<meta name="application-name" content={site.name} />
+		{!index && <meta name="robots" content="noindex, nofollow" />}
+		<link rel="canonical" href={canonicalURL} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<meta property="og:site_name" content={site.name} />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="fr_CH" />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={pageTitle} />
+		<meta name="twitter:description" content={description} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="preload" href="/fonts/Centaur-Regular.otf" as="font" type="font/otf" crossorigin />
+		<link rel="preload" href="/fonts/SabbathBlack-Heavy.otf" as="font" type="font/otf" crossorigin />
+		{media && <link rel="preload" href={media.poster ?? media.src} as="image" />}
+		{banner && <link rel="preload" href={banner} as="image" />}
+		{plate && <link rel="preload" href={plate.src} as="image" />}
+		<meta name="generator" content={Astro.generator} />
+		<title>{pageTitle}</title>
+		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+	</head>
+	<body class:list={['flex min-h-screen flex-col', banner && 'has-banner']}>
+		<a
+			href="#contenu"
+			class="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-4 focus:z-[60] focus:bg-forest focus:px-4 focus:py-2 focus:text-cream"
+		>
+			Aller au contenu
+		</a>
+		<Header
+			banner={media?.video ? undefined : media?.src}
+			bannerVideo={media?.video}
+			bannerPoster={media?.poster}
+			bannerPosition={media?.position}
+			bannerVeil={media?.veil}
+			bannerNameVeil={media?.nameVeil}
+		/>
+		{banner && <img src={banner} alt="" class="page-banner" />}
+		<div
+			class:list={[
+				'plate-sheet flex-1',
+				plate && `is-${plate.kind}`,
+				plate && `focus-${plate.focus}`,
+			]}
+		>
+			{plate && <img src={plate.src} alt="" class="plate-art" />}
+			<main id="contenu" class="min-w-0 flex-1">
+				<slot />
+			</main>
+		</div>
+		<Footer />
+	</body>
+</html>

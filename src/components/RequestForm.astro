@@ -1,0 +1,79 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+	kind: 'contact' | 'atelier';
+	workshopTitle?: string;
+	workshopSlug?: string;
+}
+
+const { kind, workshopTitle, workshopSlug } = Astro.props;
+const heading = kind === 'atelier' ? 'Demander une place' : 'Missive';
+---
+
+<form class="space-y-5" data-request-form data-kind={kind} data-workshop={workshopSlug ?? ''} data-title={workshopTitle ?? ''}>
+	<p class="font-serif text-2xl text-forest">{heading}</p>
+	{
+		kind === 'atelier' && (
+			<div class="grid gap-5 sm:grid-cols-2">
+				<label class="block">
+					<span class="label">Nom</span>
+					<input required name="name" autocomplete="name" class="mt-2 w-full border border-brown/20 bg-cream px-3 py-2.5 font-sans outline-none focus:border-forest" />
+				</label>
+				<label class="block">
+					<span class="label">Participants</span>
+					<input required name="participants" type="number" min="1" max="12" value="1" class="mt-2 w-full border border-brown/20 bg-cream px-3 py-2.5 font-sans outline-none focus:border-forest" />
+				</label>
+			</div>
+		)
+	}
+	{
+		kind === 'contact' && (
+			<label class="block">
+				<span class="label">Nom</span>
+				<input required name="name" autocomplete="name" class="mt-2 w-full border border-brown/20 bg-cream px-3 py-2.5 font-sans outline-none focus:border-forest" />
+			</label>
+		)
+	}
+	<label class="block">
+		<span class="label">E-mail</span>
+		<input required name="email" type="email" autocomplete="email" class="mt-2 w-full border border-brown/20 bg-cream px-3 py-2.5 font-sans outline-none focus:border-forest" />
+	</label>
+	<label class="block">
+		<span class="label">{kind === 'atelier' ? 'Message' : 'Votre message'}</span>
+		<textarea required name="message" rows="5" class="mt-2 w-full border border-brown/20 bg-cream px-3 py-2.5 font-sans outline-none focus:border-forest"></textarea>
+	</label>
+	<button type="submit" class="btn-primary">Envoyer</button>
+	<p class="hidden font-sans text-lg text-forest" data-form-success>
+		Demande préparée. Un e-mail s’ouvre vers {site.email} — ou écrivez-nous directement.
+	</p>
+</form>
+
+<script>
+	const email = 'info@racinesauvage.ch';
+
+	document.querySelectorAll<HTMLFormElement>('[data-request-form]').forEach((form) => {
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+			const data = new FormData(form);
+			const kind = form.dataset.kind;
+			const title = form.dataset.title || 'Contact';
+			const name = String(data.get('name') ?? '');
+			const from = String(data.get('email') ?? '');
+			const message = String(data.get('message') ?? '');
+			const participants = String(data.get('participants') ?? '');
+			const subject = kind === 'atelier' ? `Atelier : ${title}` : `Message — Racine Sauvage`;
+			const body = [
+				`Nom : ${name}`,
+				`E-mail : ${from}`,
+				participants ? `Participants : ${participants}` : '',
+				'',
+				message,
+			]
+				.filter(Boolean)
+				.join('\n');
+			window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+			form.querySelector('[data-form-success]')?.classList.remove('hidden');
+		});
+	});
+</script>

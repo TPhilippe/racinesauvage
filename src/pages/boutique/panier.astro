@@ -1,0 +1,114 @@
+---
+import Container from '../../components/Container.astro';
+import PageHero from '../../components/PageHero.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProducts } from '../../services/api/products';
+
+const catalog = await getProducts();
+---
+
+<BaseLayout
+	title="Panier"
+	description="Votre panier Racine Sauvage."
+	index={false}
+>
+	<PageHero eyebrow="Boutique" title="Votre panier." lead="Les quantités se règlent ici. Le paiement en ligne ouvrira plus tard." />
+
+	<section>
+		<Container class="py-12 md:py-16">
+			<div id="cart-root">
+				<table id="cart-table" class="hidden w-full border-collapse text-left">
+					<tbody id="cart-lines"></tbody>
+					<tfoot>
+						<tr class="border-t border-brown/15">
+							<td class="pt-6 font-sans text-2xl" colspan="2">Total</td>
+							<td id="cart-total" class="pt-6 text-right font-sans text-2xl"></td>
+							<td></td>
+						</tr>
+					</tfoot>
+				</table>
+				<div id="cart-actions" class="mt-10 hidden">
+					<a href="/boutique/commande/" class="btn-primary">Passer commande</a>
+				</div>
+				<p id="cart-empty" class="font-sans text-xl text-ink/70">
+					Le panier est vide.
+					<a href="/boutique/" class="editorial-link ml-2 inline-block">La boutique</a>
+				</p>
+			</div>
+		</Container>
+	</section>
+</BaseLayout>
+
+<script type="application/json" id="shop-catalog" set:html={JSON.stringify(catalog)} />
+
+<script>
+	import { formatPrice, readCart, setQuantity } from '../../lib/cart';
+	import type { Product } from '../../types';
+
+	const catalog: Product[] = JSON.parse(document.getElementById('shop-catalog')?.textContent ?? '[]');
+	const tableEl = document.getElementById('cart-table');
+	const linesEl = document.getElementById('cart-lines');
+	const emptyEl = document.getElementById('cart-empty');
+	const actionsEl = document.getElementById('cart-actions');
+	const totalEl = document.getElementById('cart-total');
+
+	function productOf(slug: string) {
+		return catalog.find((product) => product.slug === slug);
+	}
+
+	function render() {
+		const items = readCart();
+		const rows = items
+			.map((item) => {
+				const product = productOf(item.slug);
+				if (!product || product.price == null) return null;
+				return { ...item, product };
+			})
+			.filter((row): row is { slug: string; quantity: number; product: Product } => row !== null);
+
+		const empty = rows.length === 0;
+		tableEl?.classList.toggle('hidden', empty);
+		emptyEl?.classList.toggle('hidden', !empty);
+		actionsEl?.classList.toggle('hidden', empty);
+		if (!linesEl || !totalEl) return;
+
+		linesEl.innerHTML = rows
+			.map(
+				(row) => `
+			<tr class="border-b border-brown/10" data-slug="${row.slug}">
+				<td class="py-5 pr-4">
+					<p class="font-serif text-xl">${row.product.name}</p>
+					<p class="mt-1 font-sans text-sm text-brown">${formatPrice(row.product.price ?? 0)} / ${row.product.unit}</p>
+				</td>
+				<td class="py-5">
+					<input type="number" min="1" max="20" value="${row.quantity}" class="w-16 border border-brown/20 bg-cream px-2 py-1" data-qty />
+				</td>
+				<td class="py-5 text-right font-sans text-lg">${formatPrice((row.product.price ?? 0) * row.quantity)}</td>
+				<td class="py-5 pl-4 text-right">
+					<button type="button" class="editorial-link" data-remove>Retirer</button>
+				</td>
+			</tr>`,
+			)
+			.join('');
+
+		const total = rows.reduce((sum, row) => sum + (row.product.price ?? 0) * row.quantity, 0);
+		totalEl.textContent = formatPrice(total);
+
+		linesEl.querySelectorAll('tr[data-slug]').forEach((tr) => {
+			const slug = tr.getAttribute('data-slug');
+			if (!slug) return;
+			tr.querySelector<HTMLInputElement>('[data-qty]')?.addEventListener('change', (event) => {
+				const value = Number((event.target as HTMLInputElement).value);
+				setQuantity(slug, Number.isFinite(value) ? value : 1);
+				render();
+			});
+			tr.querySelector('[data-remove]')?.addEventListener('click', () => {
+				setQuantity(slug, 0);
+				render();
+			});
+		});
+	}
+
+	render();
+	window.addEventListener('rs-cart', render);
+</script>

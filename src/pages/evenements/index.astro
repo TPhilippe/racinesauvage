@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import Container from '../../components/Container.astro';
+import EventCard from '../../components/EventCard.astro';
+import PageHero from '../../components/PageHero.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { upcomingEvents } from '../../lib/events';
+
+const events = upcomingEvents(await getCollection('events'));
+---
+
+<BaseLayout
+	title="Événements à venir"
+	description="Marchés, portes ouvertes et rendez-vous de saison à Racine Sauvage, en Gruyère."
+>
+	<PageHero
+		eyebrow="À venir"
+		title="Les rendez-vous."
+		lead="Marchés aux plantons, portes ouvertes, cueillettes. Les dates s’ajoutent au fil de la saison."
+	/>
+
+	<section>
+		<Container class="py-16 md:py-20">
+			{
+				events.length > 0 ? (
+					<div class="grid gap-6 md:grid-cols-2">
+						{events.map((event) => (
+							<EventCard
+								slug={event.id}
+								title={event.data.title}
+								summary={event.data.summary}
+								date={event.data.date}
+								endDate={event.data.endDate}
+								time={event.data.time}
+								place={event.data.place}
+							/>
+						))}
+					</div>
+				) : (
+					<p class="max-w-xl font-sans text-xl leading-relaxed text-ink/80">
+						Aucun événement annoncé pour le moment.
+						<a href="/contact/" class="editorial-link ml-2">Missive</a>
+					</p>
+				)
+			}
+		</Container>
+	</section>
+</BaseLayout>

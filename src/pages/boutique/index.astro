@@ -1,0 +1,44 @@
+---
+import Container from '../../components/Container.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCategories } from '../../services/api/categories';
+import { getProducts } from '../../services/api/products';
+
+const categories = await getCategories();
+const products = await getProducts();
+---
+
+<BaseLayout
+	title="Boutique"
+	description="Boutique Racine Sauvage : paniers de légumes anciens, miel artisanal de Gruyère et apéritif à la gentiane. Commande en préparation."
+>
+	<PageHero
+		eyebrow="Boutique"
+		title="La récolte, en pots et en paniers."
+		lead="Vente directe en construction. Les fiches et le panier fonctionnent déjà ; le paiement en ligne suivra."
+	/>
+
+	<section>
+		<Container class="py-16 md:py-20">
+			{
+				categories.map((category) => {
+					const items = products.filter((product) => product.category === category.slug);
+					if (items.length === 0) return null;
+					return (
+						<div class="mb-16 last:mb-0">
+							<p class="label">{category.name}</p>
+							<p class="mt-2 max-w-2xl font-sans text-lg text-ink/75">{category.description}</p>
+							<div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+								{items.map((product) => (
+									<ProductCard product={product} />
+								))}
+							</div>
+						</div>
+					);
+				})
+			}
+		</Container>
+	</section>
+</BaseLayout>

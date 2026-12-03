@@ -1,0 +1,32 @@
+---
+import Container from './Container.astro';
+import type { GardenPhoto } from '../data/jardin';
+
+interface Props {
+	title: string;
+	photos: GardenPhoto[];
+}
+
+const { title, photos } = Astro.props;
+---
+
+<section class="border-t border-brown/10">
+	<Container wide class="py-16 md:py-20">
+		<h2 class="font-serif text-3xl md:text-4xl">{title}</h2>
+		<div class="gallery-grid mt-12">
+			{
+				photos.map((photo) => (
+					<figure>
+						<img src={photo.src} alt={photo.caption} class="gallery-shot" />
+						<figcaption class="mt-4">
+							<h3 class="font-serif text-2xl text-forest">{photo.title}</h3>
+							{photo.caption !== photo.title && (
+								<p class="prose-farm mt-2 font-sans text-lg leading-relaxed text-ink/85">{photo.caption}</p>
+							)}
+						</figcaption>
+					</figure>
+				))
+			}
+		</div>
+	</Container>
+</section>

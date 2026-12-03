@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import Container from '../components/Container.astro';
+import EventCard from '../components/EventCard.astro';
+import { site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { upcomingEvents } from '../lib/events';
+
+const events = upcomingEvents(await getCollection('events'));
+---
+
+<BaseLayout title={site.title} description={site.description}>
+	<Container narrow class="pt-20 pb-16 text-center md:pt-32">
+		<h1 class="font-serif text-4xl leading-[1.2] text-ink md:text-6xl">Cultiver, cueillir, cuisiner</h1>
+		<div class="prose-farm mt-8 font-sans text-xl leading-[1.7] text-ink/85">
+			<p>
+				Après un parcours qui m’a conduit de l’atome aux étoiles, je me suis finalement tourné vers le jardin et
+				j’ai choisi de consacrer mon temps à ce qui me semble essentiel : le vivant.
+			</p>
+			<p>
+				Racine Sauvage est né de la rencontre entre plusieurs passions qui m’accompagnent depuis toujours : le
+				maraîchage, les plantes sauvages, la cuisine, les abeilles, les savoir-faire paysans et les saisons qui
+				rythment nos vies. Ici, chaque activité est reliée aux autres, comme les racines d’une même plante.
+			</p>
+			<p>
+				À la ferme de la Fin-du-Chêne, à Botterens, je cultive des légumes de saison et participe à la
+				sauvegarde de variétés anciennes en collaboration avec ProSpecieRara. Ces cultures me permettent de
+				proposer des paniers hebdomadaires de légumes, ainsi que d’approvisionner des restaurants et des
+				épiceries de la région.
+			</p>
+			<p>
+				Mon souhait est simple : recréer un lien entre la terre et l’assiette, entre le sauvage et le cultivé,
+				entre les savoirs d’hier et ceux de demain. Car apprendre à reconnaître une plante, récolter un légume
+				mûr ou préparer un repas à partir de ce que la saison nous offre est bien plus qu’un geste pratique.
+				C’est une manière de se relier au vivant et de retrouver une part de ce qui nous nourrit profondément.
+			</p>
+			<p>
+				Que vous veniez pour un panier de légumes, du miel, une Suzette, une sortie de cueillette, un atelier
+				ou simplement par curiosité, vous êtes les bienvenus.
+			</p>
+		</div>
+	</Container>
+
+	<section>
+		<Container class="pb-20 md:pb-32">
+			{
+				events.length > 0 ? (
+					<div class="grid gap-6 md:grid-cols-2">
+						{events.map((event) => (
+							<EventCard
+								slug={event.id}
+								title={event.data.title}
+								summary={event.data.summary}
+								date={event.data.date}
+								endDate={event.data.endDate}
+								time={event.data.time}
+								place={event.data.place}
+							/>
+						))}
+					</div>
+				) : (
+					<p class="mx-auto max-w-xl text-center font-sans text-xl leading-relaxed text-ink/80">
+						Aucun événement annoncé pour le moment.
+						<a href="/contact/" class="editorial-link ml-2">Missive</a>
+					</p>
+				)
+			}
+		</Container>
+	</section>
+</BaseLayout>

@@ -1,0 +1,52 @@
+---
+import Container from '../../components/Container.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatPrice } from '../../lib/cart';
+import { getProductBySlug, getProducts } from '../../services/api/products';
+
+export async function getStaticPaths() {
+	const products = await getProducts();
+	return products.map((product) => ({ params: { slug: product.slug } }));
+}
+
+const { slug } = Astro.params;
+const product = slug ? await getProductBySlug(slug) : undefined;
+
+if (!product) {
+	return new Response(null, { status: 404, statusText: 'Not Found' });
+}
+
+const categoryLabel =
+	product.category === 'legumes' ? 'Légumes anciens' : product.category === 'miel' ? 'Miel artisanal' : 'Gentiane';
+---
+
+<BaseLayout title={product.name} description={product.description}>
+	<Container narrow class="py-16 md:py-24">
+		<div>
+			<p class="label">{categoryLabel}</p>
+			<h1 class="mt-4 font-serif text-4xl leading-tight md:text-5xl">{product.name}</h1>
+			<p class="mt-6 font-sans text-xl leading-[1.7] text-ink/85">{product.description}</p>
+			<ul class="mt-6 space-y-1">
+				{
+					product.highlights.map((item) => (
+						<li class="font-sans text-lg text-ink/80">{item}</li>
+					))
+				}
+			</ul>
+			<p class="mt-8 font-sans text-3xl text-forest">
+				{product.price != null ? formatPrice(product.price) : 'Sur demande'}
+				<span class="ml-2 font-sans text-lg text-ink/70">/ {product.unit}</span>
+			</p>
+			{
+				product.inStock && product.price != null ? (
+					<button type="button" class="btn-primary mt-8" data-add-cart={product.slug}>
+						Ajouter au panier
+					</button>
+				) : (
+					<p class="mt-8 font-sans text-lg text-brown">Disponible sur demande.</p>
+				)
+			}
+			<a href="/boutique/" class="editorial-link mt-8 inline-block">Retour à la boutique</a>
+		</div>
+	</Container>
+</BaseLayout>

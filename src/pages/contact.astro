@@ -1,0 +1,32 @@
+---
+import Container from '../components/Container.astro';
+import PageHero from '../components/PageHero.astro';
+import RequestForm from '../components/RequestForm.astro';
+import { site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+	title="Contact"
+	description={`Écrire à Racine Sauvage, exploitation artisanale en Gruyère. ${site.email}`}
+>
+	<PageHero
+		title="Venir, écrire, commander, partager."
+		lead="Le jardin de la Fin-du-Chêne se visite sur rendez-vous. Pour un panier, un pot de miel, un atelier : un mot suffit."
+	/>
+
+	<section>
+		<Container class="grid gap-16 py-16 md:grid-cols-2 md:py-20">
+			<div>
+				<p class="font-wordmark text-4xl leading-none text-forest">{site.name}</p>
+				<p class="mt-4 font-sans text-xl leading-relaxed text-ink/85">
+					{site.street}
+					<br />
+					{site.postalCode} {site.place}, {site.valley}
+				</p>
+				<a href={`mailto:${site.email}`} class="editorial-link mt-6 inline-block">{site.email}</a>
+			</div>
+			<RequestForm kind="contact" />
+		</Container>
+	</section>
+</BaseLayout>

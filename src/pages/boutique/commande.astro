@@ -1,0 +1,80 @@
+---
+import Container from '../../components/Container.astro';
+import PageHero from '../../components/PageHero.astro';
+import { site } from '../../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProducts } from '../../services/api/products';
+
+const catalog = await getProducts();
+---
+
+<BaseLayout
+	title="Commande"
+	description="Passer commande à Racine Sauvage."
+	index={false}
+>
+	<PageHero
+		eyebrow="Boutique"
+		title="Votre commande."
+		lead="La boutique n’est pas encore reliée à un paiement. Nous préparons un e-mail récapitulatif."
+	/>
+
+	<section>
+		<Container narrow class="py-12 md:py-16">
+			<form id="order-form" class="space-y-5">
+				<label class="block">
+					<span class="label">Nom</span>
+					<input required name="name" autocomplete="name" class="mt-2 w-full border border-brown/20 bg-cream px-3 py-2.5 font-sans outline-none focus:border-forest" />
+				</label>
+				<label class="block">
+					<span class="label">E-mail</span>
+					<input required name="email" type="email" autocomplete="email" class="mt-2 w-full border border-brown/20 bg-cream px-3 py-2.5 font-sans outline-none focus:border-forest" />
+				</label>
+				<label class="block">
+					<span class="label">Note</span>
+					<textarea name="note" rows="4" class="mt-2 w-full border border-brown/20 bg-cream px-3 py-2.5 font-sans outline-none focus:border-forest"></textarea>
+				</label>
+				<button type="submit" class="btn-primary">Envoyer la demande</button>
+				<p id="order-empty" class="hidden font-sans text-lg text-brown">Le panier est vide.</p>
+				<p id="order-success" class="hidden font-sans text-lg text-forest">
+					Demande préparée. Un e-mail s’ouvre vers {site.email}.
+				</p>
+			</form>
+		</Container>
+	</section>
+</BaseLayout>
+
+<script type="application/json" id="shop-catalog" set:html={JSON.stringify(catalog)} />
+
+<script>
+	import { readCart } from '../../lib/cart';
+	import type { Product } from '../../types';
+
+	const catalog: Product[] = JSON.parse(document.getElementById('shop-catalog')?.textContent ?? '[]');
+	const form = document.getElementById('order-form') as HTMLFormElement | null;
+	const emailTo = 'info@racinesauvage.ch';
+
+	form?.addEventListener('submit', (event) => {
+		event.preventDefault();
+		const items = readCart();
+		const empty = document.getElementById('order-empty');
+		if (items.length === 0) {
+			empty?.classList.remove('hidden');
+			return;
+		}
+		empty?.classList.add('hidden');
+		const data = new FormData(form);
+		const lines = items
+			.map((item) => {
+				const product = catalog.find((entry) => entry.slug === item.slug);
+				return product ? `${item.quantity} × ${product.name}` : null;
+			})
+			.filter(Boolean)
+			.join('\n');
+		const body = [`Nom : ${data.get('name')}`, `E-mail : ${data.get('email')}`, '', lines, '', String(data.get('note') ?? '')].join(
+			'\n',
+		);
+		window.location.href = `mailto:${emailTo}?subject=${encodeURIComponent('Commande Racine Sauvage')}&body=${encodeURIComponent(body)}`;
+		document.getElementById('order-success')?.classList.remove('hidden');
+	});
+</script>

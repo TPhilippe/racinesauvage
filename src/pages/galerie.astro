@@ -1,0 +1,18 @@
+---
+import GallerySection from '../components/GallerySection.astro';
+import PageHero from '../components/PageHero.astro';
+import { apiculturePhotos, cueillettePhotos } from '../data/galerie';
+import { jardin } from '../data/jardin';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+	title="Galerie"
+	description="Galerie de Racine Sauvage : le jardin de la Pinte des Mossettes, les ruches d’alpage et la cueillette sauvage."
+>
+	<PageHero eyebrow="Galerie" title="Le jardin, les ruches, la cueillette." />
+
+	<GallerySection title="Jardin" photos={jardin} />
+	<GallerySection title="Apiculture" photos={apiculturePhotos} />
+	<GallerySection title="Cueillette sauvage" photos={cueillettePhotos} />
+</BaseLayout>

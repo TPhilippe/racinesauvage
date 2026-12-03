@@ -1,0 +1,26 @@
+---
+import { formatEventDate } from '../lib/events';
+
+interface Props {
+	slug: string;
+	title: string;
+	summary: string;
+	date: Date;
+	endDate?: Date;
+	time?: string;
+	place: string;
+}
+
+const { slug, title, summary, date, endDate, time, place } = Astro.props;
+const when = [formatEventDate(date, endDate), time].filter(Boolean).join(' · ');
+---
+
+<article class="flex h-full flex-col border-t border-brown/15 py-6">
+	<p class="label">{when}</p>
+	<h3 class="mt-3 font-serif text-2xl text-forest">
+		<a href={`/evenements/${slug}/`} class="hover:text-brown">{title}</a>
+	</h3>
+	<p class="mt-3 flex-1 font-sans text-lg leading-relaxed text-ink/80">{summary}</p>
+	<p class="mt-6 border-t border-brown/10 pt-4 font-sans text-lg text-ink">{place}</p>
+	<a href={`/evenements/${slug}/`} class="editorial-link mt-6">Les détails</a>
+</article>

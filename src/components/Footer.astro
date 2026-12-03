@@ -1,0 +1,16 @@
+---
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="relative z-20 border-t border-brown/10 bg-cream">
+	<div class="mx-auto flex max-w-3xl flex-col items-center gap-2 px-6 py-10 text-center font-sans text-lg text-ink/80">
+		<p class="font-wordmark text-2xl leading-none text-forest">{site.name}</p>
+		<p>
+			{site.postalCode} {site.place}
+		</p>
+		<a href={`mailto:${site.email}`} class="text-forest hover:text-brown">{site.email}</a>
+		<p class="text-base text-brown">© {year}</p>
+	</div>
+</footer>

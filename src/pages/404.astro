@@ -1,0 +1,13 @@
+---
+import Container from '../components/Container.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page introuvable" description="Cette page n’existe pas." index={false}>
+	<Container narrow class="py-24 text-center">
+		<p class="label">404</p>
+		<h1 class="mt-4 font-serif text-4xl">Le sentier s’arrête ici.</h1>
+		<p class="mt-4 font-sans text-xl text-ink/75">Cette page n’existe pas — ou plus.</p>
+		<a href="/" class="btn-primary mt-8">Retour à l’accueil</a>
+	</Container>
+</BaseLayout>
