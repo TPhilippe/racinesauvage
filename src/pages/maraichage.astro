@@ -1,49 +1,163 @@
 ---
 import Container from '../components/Container.astro';
+import Fleuron from '../components/Fleuron.astro';
 import PageHero from '../components/PageHero.astro';
-import ProductCard from '../components/ProductCard.astro';
-import { maraichage, vegetables } from '../data/stories';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getProductsByCategory } from '../services/api/products';
-
-const products = await getProductsByCategory('legumes');
 ---
 
 <BaseLayout
 	title="Maraîchage bio en Gruyère"
 	description="Maraîchage biologique de montagne à Racine Sauvage : légumes anciens, semences paysannes et paniers de saison en Gruyère."
 >
-	<PageHero eyebrow="Maraîchage bio Gruyère" title="Légumes anciens de montagne." lead={maraichage.lead} />
+	<PageHero eyebrow="Maraîchage" title="Jardin de la Fin-du-Chêne." />
 
 	<section>
 		<Container class="py-16 md:py-20">
-			<p class="max-w-3xl font-sans text-xl leading-[1.7] text-ink/85">{maraichage.body}</p>
-			<ul class="mt-12 grid gap-6 sm:grid-cols-2">
-				{
-					vegetables.map((item) => (
-						<li class="border-t border-brown/15 pt-4">
-							<p class="font-serif text-2xl text-forest">{item.name}</p>
-							<p class="mt-2 font-sans text-lg text-ink/75">{item.note}</p>
-						</li>
-					))
-				}
-			</ul>
+			<div class="prose-farm mx-auto max-w-3xl px-6 font-sans text-lg leading-[1.75] text-ink/90">
+				<p>
+					Le jardin principal se situe au cœur du verger de la ferme de la Fin-du-Chêne à Botterens. Cette
+					ferme familiale, conduite en agriculture biologique, élève des chèvres laitières et transforme son
+					lait en tommes fraîches et fromages affinés, proposés en vente directe toute l’année au magasin de
+					la ferme.
+				</p>
+				<p>
+					Les légumes sont cultivés selon les principes de l’agriculture biologique, dans un sol vivant
+					nourri notamment par le compost produit sur place. La quasi-totalité des plantons est produite sur
+					place, à l’exception de certains bulbes d’ail, d’oignons, de fleurs ainsi que des tubercules de
+					pommes de terre.
+				</p>
+				<p>
+					La plupart des variétés cultivées sont des variétés anciennes ou des sélections biologiques et
+					biodynamiques issues de réseaux tels que ProSpecieRara, Sativa Rheinau, Zollinger ou Semences de
+					Pays pour la Suisse. D’autres semences sont également sélectionnées auprès de producteurs
+					européens partageant la même approche. Lorsque cela est possible, certaines variétés sont
+					conservées, ressemées et multipliées au fil des années afin de les adapter progressivement aux
+					conditions locales de sol et de climat gruyérien.
+				</p>
+				<p>
+					Ce choix est pleinement assumé. Il demande parfois davantage de travail et comporte aussi des
+					risques. Certaines variétés sont plus délicates à cultiver, les rendements peuvent être plus
+					faibles et les pertes plus importantes. Cette diversité mérite pourtant d’être préservée. Elle tend
+					à disparaître progressivement de nos champs et de nos assiettes. Elle permet également de proposer
+					des légumes aux formes, aux couleurs et aux saveurs parfois inattendues, dont les qualités
+					gustatives méritent d’être redécouvertes.
+				</p>
+				<p>
+					Cultiver ces variétés est aussi une manière de participer à la préservation d’un patrimoine
+					agricole vivant. C’est le fruit d’un long travail de sélection que des générations de maraîchers,
+					de moines et de paysans ont sélectionnées avant nous. Derrière chaque ancienne variété de légume se
+					cache une histoire, un terroir, une fierté, un savoir-faire transmis au fil des générations. À
+					contre-courant d’une agriculture toujours plus standardisée, le jardin cherche à maintenir cette
+					richesse et cette diversité tout en restant économiquement viable.
+				</p>
+				<p>
+					Trouver cet équilibre demande du soin, du temps et beaucoup d’observation. Cette démarche repose
+					également sur des partenaires capables de comprendre et de valoriser les particularités de ces
+					produits. C’est aussi pour cela que la transmission occupe une place importante dans cette
+					activité. Expliquer les choix de culture, partager les réussites comme les difficultés, permettre
+					de mieux comprendre ce qui pousse dans les paniers de la semaine ou ce qui arrive dans l’assiette
+					d’un restaurant sont autant de façons de recréer un lien entre le jardin et celles et ceux qui
+					apprécient ses produits.
+				</p>
+				<p class="mt-10 font-serif text-2xl text-forest">Semons la passion, cultivez le goût!</p>
+			</div>
 		</Container>
 	</section>
 
-	{
-		products.length > 0 && (
-			<section class="border-t border-brown/10">
-				<Container class="py-16">
-					<p class="label">Boutique</p>
-					<h2 class="mt-3 font-serif text-3xl">Paniers et légumes</h2>
-					<div class="mt-8 grid gap-6 md:grid-cols-2">
-						{products.map((product) => (
-							<ProductCard product={product} />
-						))}
-					</div>
-				</Container>
-			</section>
-		)
-	}
+	<section>
+		<Container class="py-16 md:py-20">
+			<Fleuron kind="trait" class="mb-10" />
+			<div class="mx-auto max-w-3xl px-6">
+				<h2 class="text-center font-serif text-3xl md:text-4xl">Les paniers</h2>
+				<div class="prose-farm mt-6 font-sans text-lg leading-[1.75] text-ink/90">
+					<p>
+						Il est possible de recevoir un panier de légumes chaque semaine, pendant la saison du jardin.
+					</p>
+					<p>
+						Chaque semaine, un message est envoyé par courriel, WhatsApp ou Telegram pour présenter le
+						contenu du panier à venir. Libre à chacun de commander ou non, selon ses envies et ses besoins.
+						Trois tailles sont proposées : petit (pour une personne), moyen (pour un couple) et grand (pour
+						une famille).
+					</p>
+					<p>
+						Il n’y a aucune obligation de s’inscrire chaque semaine. Le fonctionnement repose simplement sur
+						la confiance et un accord oral, sans engagement à long terme.
+					</p>
+					<p>
+						Le panier est avant tout une invitation à la découverte. Son contenu varie au fil des saisons et
+						réserve parfois quelques surprises : des variétés de légumes que l’on n’a pas forcément
+						l’habitude de trouver ailleurs, mais qui méritent vraiment d’être découvertes et cuisinées.
+					</p>
+					<p>
+						Les légumes sont issus d’une pratique maraîchère biologique raisonnée. Ils ont du goût, ils
+						sont intenses, ils ne sont pas calibrés et ils sont en série limitée.
+					</p>
+					<p>
+						J’ai pour le moment une surface limitée où je peux cultiver. Cela veut dire que la diversité
+						passe par de petites et moyennes séries de légumes. Certaines variétés ne sont disponibles que
+						durant deux ou trois semaines. Elles peuvent parfois réapparaître plus tard dans la saison, mais
+						il arrive aussi que ce soit l’unique occasion de les retrouver dans les paniers avant l’année
+						suivante.
+					</p>
+					<p>
+						Je n’ai actuellement pas la possibilité de stocker des légumes pour la garde, donc le contenu
+						des paniers suit les saisons et elle s’arrête en général mi-décembre pour reprendre au
+						printemps.
+					</p>
+				</div>
+			</div>
+		</Container>
+	</section>
+
+	<section>
+		<Container class="py-16 md:py-20">
+			<Fleuron kind="trait" class="mb-10" />
+			<div class="mx-auto max-w-3xl px-6">
+				<h2 class="text-center font-serif text-3xl md:text-4xl">Les petites mains</h2>
+				<div class="prose-farm mt-6 font-sans text-lg leading-[1.75] text-ink/90">
+					<p>
+						Derrière ces beaux légumes se cache aussi une belle aventure humaine. Une équipe de retraités et
+						de préretraités participe au jardin : des semis aux repiquage des plantations, en passant par
+						les récoltes.
+					</p>
+					<p>
+						Autour d’un café, d’un gâteau, d’une glace, d’une table de travail, d’un plateau à semer ou
+						d’étiquettes à préparer, les histoires se racontent, les idées s’échangent et les liens se
+						tissent au rythme des saisons.
+					</p>
+					<p>
+						Ils viennent aider avec le sourire, la bonne humeur et le font à leur rythme. Je leur suis
+						infiniment reconnaissant et les remercie du fond du cœur !
+					</p>
+				</div>
+			</div>
+			<div class="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-3">
+				<figure>
+					<img
+						src="/portraits/regula-christophe.jpg"
+						alt="Régula et Christophe dans le jardin."
+						class="w-full"
+					/>
+					<figcaption class="mt-4">
+						<h3 class="font-serif text-2xl text-forest">Régula & Christophe</h3>
+					</figcaption>
+				</figure>
+				<figure>
+					<img src="/portraits/beatrice.jpg" alt="Béatrice dans la serre." class="w-full" />
+					<figcaption class="mt-4">
+						<h3 class="font-serif text-2xl text-forest">Béatrice</h3>
+					</figcaption>
+				</figure>
+				<figure>
+					<img src="/portraits/fonfon.jpg" alt="L’assiette de Fonfon." class="w-full" />
+					<figcaption class="mt-4">
+						<h3 class="font-serif text-2xl text-forest">Fonfon</h3>
+						<p class="prose-farm mt-2 font-sans text-lg leading-relaxed text-ink/85">
+							Impossible à prendre en photo.
+						</p>
+					</figcaption>
+				</figure>
+			</div>
+		</Container>
+	</section>
 </BaseLayout>

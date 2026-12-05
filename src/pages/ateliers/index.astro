@@ -1,11 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
 import Container from '../../components/Container.astro';
+import Fleuron from '../../components/Fleuron.astro';
 import PageHero from '../../components/PageHero.astro';
 import WorkshopCard from '../../components/WorkshopCard.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-const workshops = (await getCollection('workshops')).sort((a, b) => a.data.order - b.data.order);
+const workshops = (await getCollection('workshops')).sort(
+	(a, b) => a.data.date.getTime() - b.data.date.getTime(),
+);
 ---
 
 <BaseLayout
@@ -13,22 +16,47 @@ const workshops = (await getCollection('workshops')).sort((a, b) => a.data.order
 	description="Ateliers nature à Racine Sauvage : cueillette sauvage, jardinage naturel, cuisine des plantes comestibles et journée immersive en Gruyère."
 >
 	<PageHero
-		eyebrow="Ateliers nature Gruyère"
-		title="Cueillir, jardiner, cuisiner."
-		lead="Des petits groupes, des gestes lents, le rythme de la montagne. Places limitées, sur demande."
+		eyebrow="Ateliers/Rencontres"
+		title="Au fil des plantes et des saisons"
+		lead="Balades, cueillettes et cuisine sauvage en Gruyère."
 	/>
 
 	<section>
 		<Container class="py-16 md:py-20">
-			<div class="grid gap-6 md:grid-cols-2">
+			<div class="prose-farm mx-auto max-w-3xl px-6 font-sans text-lg leading-[1.75] text-ink/90">
+				<p>
+					Lors de ces journées, nous partons en promenade à la découverte des richesses de la verte Gruyère.
+					Au fil des saisons, nous apprenons à observer, reconnaître, goûter et sentir les plantes sauvages.
+					Nous les cueillons, puis nous nous retrouvons aux Mossettes pour visiter le jardin de montagne
+					avant de passer en cuisine et de préparer ensemble ce que la nature nous a offert.
+				</p>
+				<p>
+					Chaque journée est une occasion de faire de nouvelles rencontres, de partager des moments simples
+					et de faire de belles découvertes. Les ateliers se déroulent en petits groupes, dans un esprit de
+					simplicité et d’authenticité.
+				</p>
+				<p>
+					Nous explorons et dégustons tout ce que les plantes peuvent nous offrir : leurs feuilles, leurs
+					fleurs, leurs fruits ou leurs racines. Au fil des saisons, nous associons plantes sauvages et
+					plantes du jardin pour composer des apéritifs, des salades sauvages, des soupes, des plats et
+					desserts gourmands, des conserves ou encore des breuvages qui sortent de l’ordinaire.
+				</p>
+				<p>
+					Il est possible d’arriver la veille de la journée cueillette et de dormir sur place sous un
+					toit dans une yourte ou à la belle étoile. Faites-en la demande lors de votre inscription.
+				</p>
+			</div>
+			<Fleuron kind="trait" class="mt-16" />
+			<div class="mt-10 grid gap-6 md:grid-cols-2">
 				{
 					workshops.map((workshop) => (
 						<WorkshopCard
 							slug={workshop.id}
 							title={workshop.data.title}
 							summary={workshop.data.summary}
+							date={workshop.data.date}
+							time={workshop.data.time}
 							duration={workshop.data.duration}
-							season={workshop.data.season}
 							capacity={workshop.data.capacity}
 							price={workshop.data.price}
 						/>

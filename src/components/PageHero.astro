@@ -1,4 +1,6 @@
 ---
+import Fleuron from './Fleuron.astro';
+
 interface Props {
 	eyebrow?: string;
 	title: string;
@@ -13,5 +15,6 @@ const { eyebrow, title, lead } = Astro.props;
 		{eyebrow && <p class="font-sans text-lg text-brown">{eyebrow}</p>}
 		<h1 class="mt-4 font-serif text-4xl leading-[1.2] text-ink md:text-6xl">{title}</h1>
 		{lead && <p class="mt-6 font-sans text-xl leading-[1.7] text-ink/80">{lead}</p>}
+		<Fleuron kind="rameau" class="mt-8" />
 	</div>
 </header>

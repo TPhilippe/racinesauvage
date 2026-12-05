@@ -1,33 +1,36 @@
 ---
 import { formatPrice } from '../lib/cart';
+import { formatEventDate } from '../lib/events';
 
 interface Props {
 	slug: string;
 	title: string;
-	summary: string;
+	summary?: string;
+	date: Date;
+	time?: string;
 	duration: string;
-	season: string;
 	capacity: number;
 	price: number | null;
 }
 
-const { slug, title, summary, duration, season, capacity, price } = Astro.props;
+const { slug, title, summary, date, time, duration, capacity, price } = Astro.props;
+const when = [formatEventDate(date), time].filter(Boolean).join(' · ');
 ---
 
 <article class="flex h-full flex-col border-t border-brown/15 py-6">
-	<p class="label">{season}</p>
-	<h3 class="mt-3 font-serif text-2xl font-semibold text-forest">
+	<p class="label">{when}</p>
+	<h3 class="mt-3 font-serif text-2xl text-forest">
 		<a href={`/ateliers/${slug}/`} class="hover:text-brown">{title}</a>
 	</h3>
-	<p class="mt-3 flex-1 font-sans text-lg leading-relaxed text-ink/80">{summary}</p>
-	<dl class="mt-6 grid grid-cols-2 gap-4 border-t border-brown/10 pt-4 font-sans text-sm">
+	{summary && <p class="mt-3 flex-1 font-sans text-lg leading-relaxed text-ink/80">{summary}</p>}
+	<dl class="mt-6 grid grid-cols-3 gap-4 border-t border-brown/10 pt-4 font-sans text-lg">
 		<div>
 			<dt class="label">Durée</dt>
 			<dd class="mt-1">{duration}</dd>
 		</div>
 		<div>
 			<dt class="label">Places</dt>
-			<dd class="mt-1">{capacity} personnes</dd>
+			<dd class="mt-1">{capacity} pers.</dd>
 		</div>
 		<div>
 			<dt class="label">Tarif</dt>

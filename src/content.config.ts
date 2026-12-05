@@ -5,12 +5,12 @@ const workshops = defineCollection({
 	loader: glob({ pattern: '**/*.md', base: './src/content/workshops' }),
 	schema: z.object({
 		title: z.string(),
-		summary: z.string(),
+		summary: z.string().optional(),
+		date: z.coerce.date(),
+		time: z.string().optional(),
 		duration: z.string(),
-		season: z.string(),
 		capacity: z.number(),
 		price: z.number().nullable(),
-		order: z.number(),
 	}),
 });
 
@@ -21,6 +21,7 @@ const events = defineCollection({
 		summary: z.string(),
 		date: z.coerce.date(),
 		endDate: z.coerce.date().optional(),
+		dateLabel: z.string().optional(),
 		time: z.string().optional(),
 		place: z.string(),
 	}),

@@ -1,17 +1,20 @@
 ---
 import Container from './Container.astro';
+import Fleuron from './Fleuron.astro';
 import type { GardenPhoto } from '../data/jardin';
 
 interface Props {
 	title: string;
 	photos: GardenPhoto[];
+	divider?: boolean;
 }
 
-const { title, photos } = Astro.props;
+const { title, photos, divider = false } = Astro.props;
 ---
 
-<section class="border-t border-brown/10">
+<section>
 	<Container wide class="py-16 md:py-20">
+		{divider && <Fleuron kind="trait" class="mb-10" />}
 		<h2 class="font-serif text-3xl md:text-4xl">{title}</h2>
 		<div class="gallery-grid mt-12">
 			{

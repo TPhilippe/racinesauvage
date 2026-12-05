@@ -1,27 +1,41 @@
 ---
 import Container from '../../components/Container.astro';
+import Fleuron from '../../components/Fleuron.astro';
 import PageHero from '../../components/PageHero.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { apiEnabled } from '../../services/api/client';
 import { getCategories } from '../../services/api/categories';
 import { getProducts } from '../../services/api/products';
 
-const categories = await getCategories();
-const products = await getProducts();
+const fromErp = apiEnabled();
+const categories = fromErp ? await getCategories() : [];
+const products = fromErp ? await getProducts() : [];
 ---
 
 <BaseLayout
 	title="Boutique"
 	description="Boutique Racine Sauvage : paniers de légumes anciens, miel artisanal de Gruyère et apéritif à la gentiane. Commande en préparation."
 >
-	<PageHero
-		eyebrow="Boutique"
-		title="La récolte, en pots et en paniers."
-		lead="Vente directe en construction. Les fiches et le panier fonctionnent déjà ; le paiement en ligne suivra."
-	/>
+	<PageHero eyebrow="Boutique" title="La récolte, en pots et en paniers." />
 
 	<section>
 		<Container class="py-16 md:py-20">
+			<div class="prose-farm mx-auto max-w-3xl px-6 font-sans text-lg leading-[1.75] text-ink/90">
+				<p>
+					Vous trouverez une partie des produits au magasin de la ferme de la Fin-du-Chêne, où vous pourrez
+					également découvrir leurs délicieux fromages de chèvre.
+				</p>
+				<p>
+					Val’marché à Cerniat et Epi’vrac à Charmey sont aussi des points de vente où sont proposés le miel,
+					la Suzette et les légumes.
+				</p>
+				<p>
+					Vous préférez commander directement auprès du producteur ou recevoir régulièrement un panier de
+					légumes ? C’est ici dessous !
+				</p>
+			</div>
+			<Fleuron kind="trait" class="my-14" />
 			{
 				categories.map((category) => {
 					const items = products.filter((product) => product.category === category.slug);

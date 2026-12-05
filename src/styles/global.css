@@ -193,12 +193,24 @@ body {
 	background: transparent;
 }
 
+@media (max-width: 1023px) {
+	.hero-band.is-stuck .cart-pin,
+	.hero-band.is-stuck .hero-menu-toggle {
+		top: 0.75rem;
+	}
+}
+
+.hero-band.is-aside .hero-menu-toggle,
 .hero-band.is-stuck .hero-menu-toggle {
 	position: fixed;
 	top: 0.75rem;
 	right: 4rem;
 	bottom: auto;
 	z-index: 46;
+	background: rgb(250 248 242 / var(--hero-veil, 0.72));
+}
+
+.hero-band.is-stuck .hero-menu-toggle {
 	background: #faf8f2;
 }
 

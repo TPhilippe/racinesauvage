@@ -14,8 +14,8 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const { title, summary, date, endDate, time, place } = entry.data;
-const when = formatEventDate(date, endDate);
+const { title, summary, date, endDate, dateLabel, time, place } = entry.data;
+const when = dateLabel ?? formatEventDate(date, endDate);
 ---
 
 <BaseLayout title={title} description={`${summary} ${when}, ${place}.`}>

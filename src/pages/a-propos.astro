@@ -1,5 +1,6 @@
 ---
 import Container from '../components/Container.astro';
+import Fleuron from '../components/Fleuron.astro';
 import PageHero from '../components/PageHero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
@@ -8,14 +9,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 	title="À propos"
 	description="Après avoir étudié l’infiniment petit et l’infiniment grand, un chemin vers le maraîchage, la cueillette sauvage et la cuisine."
 >
-	<PageHero title="Au fil des saisons et des rencontres" lead="Un chemin vers le vivant" />
+	<PageHero
+		eyebrow="À propos"
+		title="Au fil des saisons et des rencontres"
+		lead="Un chemin vers le vivant"
+	/>
 
 	<section>
 		<Container class="py-16 md:py-20">
 			<figure>
 				<img src="/plates/portrait-serre.jpg" alt="Semis sous la serre." class="w-full" />
 			</figure>
-			<div class="prose-farm mx-auto mt-12 max-w-3xl font-sans text-lg leading-[1.75] text-ink/90">
+			<div class="prose-farm mx-auto mt-12 max-w-3xl px-6 font-sans text-lg leading-[1.75] text-ink/90">
 				<p>
 					Après avoir étudié l’infiniment petit et l’infiniment grand, je me suis finalement tourné vers la
 					Vie.
@@ -34,7 +39,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 					rythme des saisons.
 				</p>
 				<p>
-					De rencontre en rencontre, enraciné dans ce nouveau pays, je me retrouve à la ferme de la
+					Au fil du hasard des rencontres, je me retrouve à la ferme de la
 					Fin-du-Chêne à Botterens, chez la famille Ruffieux, avec l’opportunité de développer une nouvelle activité
 					maraîchère au milieu des chèvres. L’année 2026 marque pour moi un nouveau départ : le lancement de
 					cette activité, le début du brevet maraîcher entre Grangeneuve et Châteauneuf, mes premières
@@ -51,14 +56,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 				<p>
 					C’est ainsi qu’est née l’idée de proposer, dès 2027, des ateliers mêlant cueillette, jardinage et
 					cuisine. Là où la cueillette sauvage est souvent abordée seule, je souhaite réunir ces trois
-					dimensions qui formaient autrefois un tout indissociable dans la vie quotidienne de nos ancêtres.
-					Cultiver, cueillir, cuisiner : trois gestes simples qui nous relient à la terre, aux saisons et à
-					notre alimentation.
+					dimensions qui formaient autrefois un tout indissociable dans la vie quotidienne de nos ancêtres :
+					cultiver, cueillir, cuisiner.
 				</p>
 				<p>
-					J’espère qu’à travers mon expérience du maraîchage, de la restauration, de la cueillette sauvage et
-					des quelques années passées aux Mossettes, je pourrai vous transmettre un peu de cette passion, de cet amour
-					du vivant et de ce lien profond qui unit l’être humain à la terre qui le nourrit.
+					J’espère qu’à travers mon expérience du maraîchage, de la restauration, de la cueillette sauvage, je
+					pourrai vous transmettre un peu de cette passion, de cet amour du vivant.
 				</p>
 				<blockquote class="mt-12 border-l-2 border-sage pl-6">
 					<p class="font-serif text-2xl leading-snug text-forest">
@@ -67,6 +70,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 					<footer class="mt-3 font-sans text-base text-brown">Sainte Catherine de Sienne</footer>
 				</blockquote>
 			</div>
+			<Fleuron kind="trait" class="mt-16" />
 		</Container>
 	</section>
 </BaseLayout>

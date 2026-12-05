@@ -13,11 +13,7 @@ const events = upcomingEvents(await getCollection('events'));
 	title="Événements à venir"
 	description="Marchés, portes ouvertes et rendez-vous de saison à Racine Sauvage, en Gruyère."
 >
-	<PageHero
-		eyebrow="À venir"
-		title="Les rendez-vous."
-		lead="Marchés aux plantons, portes ouvertes, cueillettes. Les dates s’ajoutent au fil de la saison."
-	/>
+	<PageHero eyebrow="À venir" title="Les rendez-vous." />
 
 	<section>
 		<Container class="py-16 md:py-20">
@@ -31,6 +27,7 @@ const events = upcomingEvents(await getCollection('events'));
 								summary={event.data.summary}
 								date={event.data.date}
 								endDate={event.data.endDate}
+								dateLabel={event.data.dateLabel}
 								time={event.data.time}
 								place={event.data.place}
 							/>

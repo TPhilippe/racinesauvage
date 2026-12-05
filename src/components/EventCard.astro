@@ -7,12 +7,13 @@ interface Props {
 	summary: string;
 	date: Date;
 	endDate?: Date;
+	dateLabel?: string;
 	time?: string;
 	place: string;
 }
 
-const { slug, title, summary, date, endDate, time, place } = Astro.props;
-const when = [formatEventDate(date, endDate), time].filter(Boolean).join(' · ');
+const { slug, title, summary, date, endDate, dateLabel, time, place } = Astro.props;
+const when = [dateLabel ?? formatEventDate(date, endDate), time].filter(Boolean).join(' · ');
 ---
 
 <article class="flex h-full flex-col border-t border-brown/15 py-6">

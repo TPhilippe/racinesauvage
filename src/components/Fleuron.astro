@@ -1,0 +1,24 @@
+---
+interface Props {
+	kind: 'rameau' | 'trait';
+	class?: string;
+}
+
+const { kind, class: className } = Astro.props;
+---
+
+{
+	kind === 'rameau' ? (
+		<img
+			src="/fleurons/carotte.png"
+			alt=""
+			class:list={['mx-auto block h-28 w-auto max-w-full', className]}
+		/>
+	) : (
+		<img
+			src="/fleurons/trait.png"
+			alt=""
+			class:list={['mx-auto block h-5 w-auto', className]}
+		/>
+	)
+}

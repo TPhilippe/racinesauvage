@@ -190,12 +190,21 @@ function isActive(href: string) {
 	if (header?.classList.contains('hero-band')) {
 		const menu = header.querySelector<HTMLElement>('.hero-band-menu');
 		const desktop = window.matchMedia('(min-width: 1024px)');
+		const cart = header.querySelector<HTMLElement>('.cart-pin');
 		const syncStuck = () => {
 			const bar = desktop.matches ? menu?.offsetHeight : toggle?.offsetHeight;
 			const height = bar || 48;
 			header.style.setProperty('--menu-bar-h', `${height}px`);
-			const stuck = header.getBoundingClientRect().bottom <= height + 1;
+			const headerBottom = header.getBoundingClientRect().bottom;
+			const stuck = headerBottom <= height + 1;
 			header.classList.toggle('is-stuck', stuck);
+			const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+			const toggleHeight = toggle?.offsetHeight ?? height;
+			const naturalTop = headerBottom - 0.35 * rem - toggleHeight;
+			const cartTop = cart?.getBoundingClientRect().top ?? 12;
+			const cartBottom = cartTop + (cart?.offsetHeight ?? toggleHeight);
+			const overlaps = naturalTop < cartBottom && headerBottom > cartTop;
+			header.classList.toggle('is-aside', !desktop.matches && (overlaps || stuck));
 		};
 		syncStuck();
 		window.addEventListener('scroll', syncStuck, { passive: true });

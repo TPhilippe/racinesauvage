@@ -1,40 +1,51 @@
 ---
 import Container from '../components/Container.astro';
+import Fleuron from '../components/Fleuron.astro';
 import PageHero from '../components/PageHero.astro';
 import ProductCard from '../components/ProductCard.astro';
-import { apiculture, honeys } from '../data/stories';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { apiEnabled } from '../services/api/client';
 import { getProductsByCategory } from '../services/api/products';
 
-const products = await getProductsByCategory('miel');
+const products = apiEnabled() ? await getProductsByCategory('miel') : [];
 ---
 
 <BaseLayout
 	title="Miel artisanal de Gruyère"
 	description="Apiculture d’altitude à Racine Sauvage : miel artisanal de Gruyère, ruches d’alpage et extraction à froid."
 >
-	<PageHero eyebrow="Apiculture" title="Des ruches au rythme de l’alpage." lead={apiculture.lead} />
+	<PageHero eyebrow="Apiculture" title="Des ruches au grand air." />
 
 	<section>
 		<Container class="py-16 md:py-20">
-			<p class="max-w-3xl font-sans text-xl leading-[1.7] text-ink/85">{apiculture.body}</p>
-			<ul class="mt-12 grid gap-8 md:grid-cols-3">
-				{
-					honeys.map((item) => (
-						<li class="border-t border-brown/15 pt-4">
-							<p class="font-serif text-2xl text-forest">{item.name}</p>
-							<p class="mt-3 font-sans text-lg leading-relaxed text-ink/80">{item.note}</p>
-						</li>
-					))
-				}
-			</ul>
+			<div class="prose-farm mx-auto max-w-3xl px-6 font-sans text-lg leading-[1.75] text-ink/90">
+				<p>
+					— « Si tu étais une abeille où voudrais tu être ? Où voudrais tu avoir ta maison ? »
+				</p>
+				<p>— « Dans endroit calme et paisible entouré d’une grande diversité de fleurs et de forêt. »</p>
+				<p>
+					Les deux ruchers sont répartis sur deux sites : aux Mossettes et à la Raveires, dans la vallée des
+					Maures, sur un alpage appartenant à Pascal Tercier.
+				</p>
+				<p>
+					Ces deux emplacements bénéficient d’une belle exposition. Celui de la Raveires profite notamment
+					d’un microclimat particulièrement favorable.
+				</p>
+				<p>
+					Lorsque l’année est bonne, deux récoltes sont possibles. La première, au printemps, donne un miel
+					clair, aux reflets jaunes, qui cristallise rapidement et très finement — du dur comme on l’appelle !
+					La seconde récolte, celle d’été, donne un miel plus foncé, au caractère typé, proche d’un miel de
+					forêt sans en être véritablement un. Sa cristallisation est plus grossière, mais aussi plus lente.
+				</p>
+			</div>
 		</Container>
 	</section>
 
 	{
 		products.length > 0 && (
-			<section class="border-t border-brown/10">
+			<section>
 				<Container class="py-16">
+					<Fleuron kind="trait" class="mb-10" />
 					<p class="label">Fiches produits</p>
 					<h2 class="mt-3 font-serif text-3xl">Les miels</h2>
 					<div class="mt-8 grid gap-6 md:grid-cols-2">

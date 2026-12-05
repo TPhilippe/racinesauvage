@@ -1,41 +1,49 @@
 ---
 import Container from '../components/Container.astro';
+import Fleuron from '../components/Fleuron.astro';
 import PageHero from '../components/PageHero.astro';
 import ProductCard from '../components/ProductCard.astro';
-import { gentiane } from '../data/stories';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { apiEnabled } from '../services/api/client';
 import { getProductsByCategory } from '../services/api/products';
 
-const products = await getProductsByCategory('gentiane');
+const products = apiEnabled() ? await getProductsByCategory('gentiane') : [];
 ---
 
 <BaseLayout
-	title="Apéritif à la gentiane"
+	title="Suzette"
 	description="Gentiane sauvage en Gruyère : cueillette raisonnée et apéritif artisanal à la Racine Sauvage, selon un geste alpin."
 >
-	<PageHero eyebrow="Gentiane jaune" title="L’amertume lumineuse des alpages." lead={gentiane.lead} />
+	<PageHero eyebrow="Suzette" title="Apéritif à la gentiane de Gruyère" />
 
 	<section>
-		<Container narrow class="prose-farm py-16 font-sans text-xl leading-[1.75] text-ink/90 md:py-20">
-			<p>{gentiane.body}</p>
-			<p>
-				On ne râcle pas le versant. Quelques racines, une macération longue, un apéritif à servir frais — pour
-				ouvrir le repas ou clore une journée de cueillette.
-			</p>
-		</Container>
-	</section>
-
-	{
-		products.length > 0 && (
-			<section>
-				<Container class="py-16">
-					<div class="max-w-xl">
+		<Container class="py-16 md:py-20">
+			<div class="prose-farm mx-auto max-w-3xl px-6 font-sans text-lg leading-[1.75] text-ink/90">
+				<p>Qui ne connaît pas la Suze ? En voici une version locale et artisanale, la Suzette, sa petite sœur…</p>
+				<p>
+					C’est un apéritif, voire un remède de caractère à base de grande gentiane. Les racines sont tirées
+					dans la vallée des Maures, le chasselas provient de la côte, du domaine Henri Cruchon, les agrumes
+					de Sicile et le sucre bio d’Aaberg !
+				</p>
+				<p>
+					Ce breuvage se laisse découvrir frais sur un glaçon, ou avec un tombée d’Henniez. C’est un apéritif
+					qui s’apprivoise… ou qui vous apprivoise, c’est selon.
+				</p>
+				<p>
+					Un peu rustre au premier abord, comme les gens du pays, il révèle, une fois apprivoisé, une belle
+					bonhomie.
+				</p>
+			</div>
+			<Fleuron kind="trait" class="mt-16" />
+			{
+				products.length > 0 && (
+					<div class="mt-10 max-w-xl">
 						{products.map((product) => (
 							<ProductCard product={product} />
 						))}
 					</div>
-				</Container>
-			</section>
-		)
-	}
+				)
+			}
+		</Container>
+	</section>
 </BaseLayout>

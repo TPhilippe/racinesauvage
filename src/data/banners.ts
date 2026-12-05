@@ -30,7 +30,7 @@ export const photoBanners: Record<string, PhotoBanner> = {
 	'/gentiane/': { src: '/plates/suzette.jpg?v=3', position: 'center 58%' },
 	'/contact/': { src: '/plates/contacter.jpg?v=2', position: 'center top' },
 	'/galerie/': { src: '/plates/galerie.jpg', position: 'center 32%' },
-	'/boutique/': { src: '/plates/boutique.jpg', position: 'center center' },
+	'/boutique/': { src: '/plates/boutique.jpg?v=3', position: 'center center' },
 };
 
 export function photoBannerFor(pagePath: string): PhotoBanner | undefined {
