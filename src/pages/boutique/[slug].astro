@@ -2,9 +2,11 @@
 import Container from '../../components/Container.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatPrice } from '../../lib/cart';
+import { apiEnabled } from '../../services/api/client';
 import { getProductBySlug, getProducts } from '../../services/api/products';
 
 export async function getStaticPaths() {
+	if (!apiEnabled()) return [];
 	const products = await getProducts();
 	return products.map((product) => ({ params: { slug: product.slug } }));
 }
